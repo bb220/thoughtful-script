@@ -1,0 +1,25 @@
+design:
+I used 4 key design principles when creating the solution.
+
+1. simple cli - avoid fancy CLI abstractions and uneccesary dependencies. use the python interpreter and pass one arg (input_file) to the script (my_solution.py)
+2. file stream - stream the input file one line at a time
+3. minimal in-memory datastore - maintain the "best" claim_id,status, and length. during processing, temporarily maintain per-claim state maintained only to calculate cycle length. compare values to "best", update "best" if better, then discard.
+4. single file script - one file and standard library modules only
+
+These 4 factors minimized program overhead and optimized for speed and performance.
+
+algorithm:
+For the algorithm that derives the cycle length, I implemented Tarjan's algorithm. It seemed to meet our use case and perform considerably well during my smoke tests.
+Its time complexity is linear and that seemed suitable for this.
+
+pros
+- small, simple script
+
+cons
+- no observability (status, progress, errors)
+- for cycle length ties, my program currently keeps the first one.
+
+future improvements
+- error handling
+- tests
+- better interface to facilitate greater observability: more cli features or an API for invoking this process making it accessible for integration into a more mature pipeline
